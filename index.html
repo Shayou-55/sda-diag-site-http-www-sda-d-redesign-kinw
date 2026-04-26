@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SDA Diag – Diagnostics Immobiliers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #00b4d8;
+      --light: #f0f7ff;
+    }
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; }
+    h1, h2, h3, .brand { font-family: 'Syne', sans-serif; }
+
+    /* HEADER */
+    .header-glass {
+      background: rgba(15, 76, 129, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,180,216,0.2);
+    }
+    .nav-link {
+      position: relative;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: #00b4d8;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f4c81 0%, #0a2d50 45%, #00b4d8 100%);
+    }
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 0.75rem 2rem;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,180,216,0.4);
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,180,216,0.55);
+    }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 0.72rem 2rem;
+      display: inline-block;
+      transition: background 0.25s, border-color 0.25s;
+      font-size: 0.95rem;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+
+    /* CARDS */
+    .service-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(15,76,129,0.08);
+      border: 1px solid rgba(15,76,129,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, #00b4d8, #0f4c81);
+      border-radius: 4px 0 0 4px;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(15,76,129,0.15); }
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .icon-wrap {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #e0f4f9, #cce9f5);
+      margin-bottom: 1rem;
+    }
+
+    /* SECTION TITLES */
+    .section-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #e0f4f9, #b8e4f5);
+      color: #0077b6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: #0f4c81;
+      line-height: 1.2;
+    }
+
+    /* STAT CARDS */
+    .stat-card {
+      background: linear-gradient(135deg, #0f4c81, #0a3060);
+      border-radius: 16px;
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(15,76,129,0.3);
+    }
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #00b4d8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* CONTACT */
+    .contact-input {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      background: #fff;
+      outline: none;
+      color: #1e293b;
+    }
+    .contact-input:focus {
+      border-color: #00b4d8;
+      box-shadow: 0 0 0 3px rgba(0,180,216,0.12);
+    }
+    .contact-input::placeholder { color: #94a3b8; }
+
+    /* INFO PILL */
+    .info-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 16px rgba(15,76,129,0.08);
+      border: 1px solid rgba(15,76,129,0.07);
+    }
+    .info-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e0f4f9, #b8e4f5);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    .footer-bg {
+      background: linear-gradient(180deg, #0a2d50 0%, #061a30 100%);
+    }
+
+    /* DIVIDER WAVE */
+    .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+
+    /* FADE IN ANIMATION */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* MOBILE MENU */
+    [x-cloak] { display: none !important; }
+    .mobile-menu {
+      background: rgba(10, 30, 60, 0.98);
+      backdrop-filter: blur(20px);
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0f7ff; }
+    ::-webkit-scrollbar-thumb { background: #00b4d8; border-radius: 3px; }
+  </style>
+</head>
+<body x-data="{ menuOpen: false, scrolled: false }" @scroll.window="scrolled = window.scrollY > 40">
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="fixed top-0 left-0 right-0 z-50 header-glass transition-all duration-300" :class="scrolled ? 'py-2 shadow-2xl' : 'py-3'">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+    <!-- LOGO -->
+    <a href="#accueil" class="flex items-center gap-2 group">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#00b4d8,#0077b6)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <span class="brand text-white text-xl font-bold tracking-tight">SDA <span style="color:#00b4d8">Diag</span></span>
+    </a>
+
+    <!-- NAV DESKTOP -->
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="#accueil" class="nav-link">Accueil</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#apropos" class="nav-link">À propos</a>
+      <a href="#contact" class="btn-primary text-sm px-5 py-2">Contact</a>
+    </nav>
+
+    <!-- BURGER -->
+    <button @click="menuOpen = !menuOpen" class="md:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/10 transition" aria-label="Menu">
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300" :class="menuOpen ? 'rotate-45 translate-y-2' : ''"></span>
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300" :class="menuOpen ? 'opacity-0' : ''"></span>
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300" :class="menuOpen ? '-rotate-45 -translate-y-2' : ''"></span>
+    </button>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div x-show="menuOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="md:hidden mobile-menu border-t border-white/10">
+    <nav class="flex flex-col px-6 py-5 gap-4">
+      <a href="#accueil" @click="menuOpen=false" class="nav-link text-base">Accueil</a>
+      <a href="#services" @click="menuOpen=false" class="nav-link text-base">Services</a>
+      <a href="#apropos" @click="menuOpen=false" class="nav-link text-base">À propos</a>
+      <a href="#contact" @click="menuOpen=false" class="btn-primary text-center mt-2">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="accueil" class="hero-bg relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+  <!-- Decorative blobs -->
+  <div class="hero-shape w-96 h-96 bg-cyan-400" style="top:-80px;right:-60px;"></div>
+  <div class="hero-shape w-80 h-80 bg-blue-300" style="bottom:0;left:-80px;"></div>
+  <div class="hero-shape w-60 h-60 bg-sky-200" style="top:40%;right:20%;"></div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10 py-20">
+    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-4 py-1.5 mb-6 fade-up">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span class="text-white/90 text-sm font-medium">Diagnostics immobiliers certifiés</span>
+    </div>
+
+    <h1 class="text-white text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 fade-up delay-1">
+      SDA <span style="color:#00b4d8">Diag</span><br>
+      <span class="text-3xl sm:text-4xl md:text-5xl font-bold text-white/90">Votre expert en diagnostic immobilier</span>
+    </h1>
+
+    <p class="text-white/75 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed fade-up delay-2">
+      Professionnels certifiés pour tous vos diagnostics obligatoires avant vente ou location. Rapidité, fiabilité et conformité légale garanties.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center fade-up delay-3">
+      <a href="#contact" class="btn-primary text-base px-8 py-3.5">
+        Demander un devis gratuit
+      </a>
+      <a href="#services" class="btn-outline text-base px-8 py-3.5">
+        Découvrir nos services
+      </a>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="grid grid-cols-3 gap-4 mt-16 max-w-2xl mx-auto fade-up delay-4">
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="text-white/70 text-xs mt-1 font-medium uppercase tracking-wide">Ans d'expérience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="text-white/70 text-xs mt-1 font-medium uppercase tracking-wide">Missions réalisées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="text-white/70 text-xs mt-1 font-medium uppercase tracking-wide">Certifié</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAVE -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f8fafc"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section id="services" class="py-24 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-16">
+      <span class="section-badge">Ce que nous faisons</span>
+      <h2 class="section-title mt-2">Nos diagnostics immobiliers</h2>
+      <p class="text-slate-500 mt-4 max-w-xl mx-auto text-base leading-relaxed">
+        Une gamme complète de diagnostics réglementaires réalisés par des techniciens certifiés, pour vendre ou louer en toute sérénité.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- DPE -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">DPE</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Diagnostic de Performance Énergétique — évaluation de la consommation d'énergie et de l'impact climatique de votre bien immobilier.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Obligatoire vente & location</span>
+      </div>
+
+      <!-- Amiante -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">Amiante</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Détection des matériaux et produits contenant de l'amiante dans les constructions antérieures à juillet 1997.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Avant-vente</span>
+      </div>
+
+      <!-- Plomb -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">Plomb (CREP)</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Constat de Risque d'Exposition au Plomb pour les logements construits avant janvier 1949.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Vente & location</span>
+      </div>
+
+      <!-- Électricité -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">Électricité</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">État de l'installation intérieure électrique pour les installations de plus de 15 ans.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Obligatoire vente</span>
+      </div>
+
+      <!-- Gaz -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">Gaz</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">État de l'installation intérieure de gaz pour les installations de plus de 15 ans, prévenant les risques d'accident.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Obligatoire vente</span>
+      </div>
+
+      <!-- Termites & Loi Carrez -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-700 text-slate-800 mb-2" style="font-family:'Syne',sans-serif;font-weight:700">Termites & Loi Carrez</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Recherche de termites et mesurage précis de la superficie privative selon la loi Carrez pour les lots en copropriété.</p>
+        <span class="inline-block mt-4 text-xs font-600 text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full" style="font-weight:600">Zones à risque & copropriété</span>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="#contact" class="btn-primary inline-block">Obtenir un devis personnalisé</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ À PROPOS ═══════════════════════ -->
+<section id="apropos" class="py-24 bg-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full" style="background:radial-gradient(circle,#00b4d8,transparent);transform:translate(30%,-30%)"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full" style="background:radial-gradient(circle,#0f4c81,transparent);transform:translate(-30%,30%)"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- VISUEL -->
+      <div class="order-2 lg:order-1">
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden" style="background:linear-gradient(135deg,#0f4c81 0%,#0a2d50 50%,#00b4d8 100%);padding:3px">
+            <div class="bg-white rounded-3xl p-8">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="stat-card rounded-2xl">
+                  <div class="stat-number text-3xl">DPE</div>
+                  <div class="text-white/70 text-xs mt-1">Certifié</div>
+                </div>
+                <div class="stat-card rounded-2xl">
+                  <div class="stat-number text-3xl">RGE</div>
+                  <div class="text-white/70 text-xs mt-1">Reconnu</div>
+                </div>
+                <div class="col-span-2 bg-gray-50 rounded-2xl p-4 border border-gray-100">
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#00b4d8,#0077b6)">
+                      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <span class="text-slate-700 text-sm font-semibold">Certifications à jour</span>
+                  </div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#00b4d8,#0077b6)">
+                      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <span class="text-slate-700 text-sm font-semibold">Assurance décennale</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#00b4d8,#0077b6)">
+                      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
